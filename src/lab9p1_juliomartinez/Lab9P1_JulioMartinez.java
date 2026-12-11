@@ -119,7 +119,7 @@ public class Lab9P1_JulioMartinez {
         }
         else{
             Listar_Mascotas();
-            int Mas_Modi = Masmodi_Menu();
+            int Mas_Modi = MasModi_Menu();
             int modi = modiMenu();
             while (modi != 6){
                 switch (modi){
@@ -213,8 +213,13 @@ public class Lab9P1_JulioMartinez {
     }
     
     public static void Listar_Mascotas(){
-        for (int i = 0; i < mascotas.size(); i++){
-            System.out.print(i + ".-" + mascotas.toString());
+        if (mascotas.isEmpty()){
+            System.out.println("No hay mascotas");
+        }
+        else{
+            for (int i = 0; i < mascotas.size(); i++){
+                System.out.print(i + ".-" + mascotas.toString());
+            } 
         }
         System.out.println();
     }
@@ -225,7 +230,99 @@ public class Lab9P1_JulioMartinez {
         }
         else{
             Listar_Mascotas();
-            int num = MasModi_Menu();
+            int num = MasNum();
+            mascotas.remove(num);
         }
+        System.out.println("Mascota eliminada correctamente");
+    }
+    
+    public static int MasNum(){
+        System.out.print("Ingrese el numero de la mascota que quiere Eliminar: ");
+        int mascota = leer.nextInt();
+        while (mascota < 0 || mascota >= mascotas.size()){
+            System.out.print("Ingrese el numero de la mascota que quiere Eliminar: ");
+            mascota = leer.nextInt();
+        }
+        return mascota;
+    }
+    
+    public static void Administrar_Citas(){
+        if (mascotas.isEmpty()){
+            System.out.println("No hay mascotas");
+        }
+        else{
+            int accion = menuCitas();
+            while (accion != 4){
+                switch (accion){
+                    case 1:{
+                        crearCita();
+                        break;
+                    }
+                    
+                    case 2:{
+                        EliminarCita();
+                        break;
+                    }
+                    
+                    case 3:{
+                        ListarCitas();
+                        break;
+                    }
+                    
+                    default:{
+                        System.out.println("Ese numero no esta");
+                        break;
+                    }
+                }
+                accion = menuCitas();
+            }
+        }
+    }
+    
+    public static int menuCitas(){
+        System.out.println("1.- Crear Cita");
+        System.out.println("2.- Eliminar Citas");
+        System.out.println("3.- Listar Citas");
+        System.out.println("4.-Salir");
+        int op = leer.nextInt();
+        return op;
+    }
+    
+    public static void crearCita(){
+        int num_Mascota = Numascota();
+        System.out.println("Ingrese su nombre: ");
+        String nombre = leer.nextLine();
+        if (!validacionNombre(nombre)){
+            System.out.println("Ingrese su nombre: ");
+            nombre = leer.nextLine();
+        }
+        mascotasname();
+        String nombreAnimal = mascotas.get(num_Mascota).getNombre();
+        System.out.println("Ingrese la cantidad de horas que desea reservar:");
+        int horas = leer.nextInt();
+        while (horas < 1){
+            System.out.println("Ingrese la cantidad de horas que desea reservar:");
+            horas = leer.nextInt();
+        }
+        int edad = mascotas.get(num_Mascota).getEdad();
+        double precio = (horas * 50.75)/edad;
+        System.out.println("Cita creada");
+    }
+    
+    public static int Numascota(){
+        System.out.println("Ingrese el numero de la mascota para la cita");
+        int num = leer.nextInt();
+        while (num < 0 || num >= mascotas.size()){
+            System.out.println("Ingrese el numero de la mascota para la cita");
+            num = leer.nextInt();
+        }
+        return num;
+    }
+    
+    public static void mascotasname(){
+        for (int i = 0; i < mascotas.size(); i++){
+            System.out.println(i + ".- " + mascotas.get(i).getNombre());
+        }
+        System.out.println();
     }
 }
