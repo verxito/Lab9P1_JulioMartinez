@@ -53,7 +53,7 @@ public class Lab9P1_JulioMartinez {
             + "2. Modificar Mascota\n"
             + "3. Listar Mascotas\n"
             + "4. Eliminar Mascota\n"
-            + "5. Administrar Citas"
+            + "5. Administrar Citas\n"
             + "6. Salir\n"
         );
         int op = Integer.parseInt(Str); 
@@ -61,6 +61,7 @@ public class Lab9P1_JulioMartinez {
     }
     
     public static void Crear_Mascotas(){
+        leer.nextLine();
         System.out.println("Ingrese el nombre de la Mascota:");
         String nombre = leer.nextLine();
         while (!validacionNombre(nombre)){
@@ -124,13 +125,22 @@ public class Lab9P1_JulioMartinez {
             while (modi != 6){
                 switch (modi){
                     case 1:{
+                        String mascota = mascotas.get(Mas_Modi).getNombre();
+                        int hay = BuscarPorNombre(mascota);
+                        int pos = Pos(mascota);
                         System.out.println("Ingrese el nuevo nombre de la Mascota:");
                         String nombre = leer.nextLine();
                         while (!validacionNombre(nombre)){
                             System.out.println("Ingrese el nuevo nombre de la Mascota:");
                             nombre = leer.nextLine();
                         }
-                        mascotas.get(Mas_Modi).setNombre(nombre);
+                        if (hay > 0){
+                            mascotas.get(Mas_Modi).setNombre(nombre);
+                            citas.get(pos).setNombre(nombre);
+                        }
+                        else{
+                            mascotas.get(Mas_Modi).setNombre(nombre);
+                        }
                         break;
                     }
                 
@@ -152,7 +162,6 @@ public class Lab9P1_JulioMartinez {
                             System.out.println("Ingrese la nueva edad de la mascota:");
                             edad = leer.nextInt();
                         }
-                        mascotas.get(Mas_Modi).setEdad(edad);
                         break;
                     }
                 
@@ -229,11 +238,12 @@ public class Lab9P1_JulioMartinez {
             System.out.println("No hay mascotas");
         }
         else{
+            
             Listar_Mascotas();
             int num = MasNum();
             mascotas.remove(num);
+            System.out.println("Mascota eliminada correctamente");
         }
-        System.out.println("Mascota eliminada correctamente");
     }
     
     public static int MasNum(){
@@ -289,14 +299,15 @@ public class Lab9P1_JulioMartinez {
     }
     
     public static void crearCita(){
+        mascotasname();
         int num_Mascota = Numascota();
+        leer.nextLine();
         System.out.println("Ingrese su nombre: ");
         String nombre = leer.nextLine();
         if (!validacionNombre(nombre)){
             System.out.println("Ingrese su nombre: ");
             nombre = leer.nextLine();
         }
-        mascotasname();
         String nombreAnimal = mascotas.get(num_Mascota).getNombre();
         System.out.println("Ingrese la cantidad de horas que desea reservar:");
         int horas = leer.nextInt();
@@ -306,6 +317,8 @@ public class Lab9P1_JulioMartinez {
         }
         int edad = mascotas.get(num_Mascota).getEdad();
         double precio = (horas * 50.75)/edad;
+        Cita temp = new Cita(nombre,nombreAnimal,horas,precio);
+        citas.add(temp);
         System.out.println("Cita creada");
     }
     
@@ -325,4 +338,62 @@ public class Lab9P1_JulioMartinez {
         }
         System.out.println();
     }
+    
+    public static void EliminarCita(){
+        if (citas.isEmpty()){
+            System.out.println("No hay citas");
+        }
+        else{
+            ListarCitas1();
+            System.out.println("Ingrese el numero de cita que desea eliminar: ");
+            int cita = leer.nextInt();
+            while (cita < 0 || cita >= citas.size()){
+                System.out.println("Ingrese el numero de cita que desea eliminar: ");
+                cita = leer.nextInt();
+            }
+            citas.remove(cita);
+            System.out.println("Cita cancelada");
+            ListarCitas1();
+        }
+    }
+    
+    public static void ListarCitas1(){
+        for (int i = 0; i < citas.size(); i++){
+            System.out.println(i + ".- " + mascotas.get(i).getNombre());
+        }
+    }
+    
+    public static void ListarCitas(){
+        if (citas.isEmpty()){
+            System.out.println("No hay citas");
+        }
+        else{
+            for (int i = 0; i < citas.size(); i++){
+                System.out.println(i + ".- " + citas.get(i).toString());
+            }
+            System.out.println();
+        }
+    }
+    
+    public static int BuscarPorNombre(String nombre){
+        int hay = 0;
+        for (int i = 0; i < citas.size(); i++){
+            if (citas.get(i).getNombreMascota().equalsIgnoreCase(nombre)){
+                hay ++;
+            }
+        }
+        return hay;
+    }
+    
+    public static int Pos(String nombre){
+        int hay = -1;
+        for (int i = 0; i < citas.size(); i++){
+            if (citas.get(i).getNombreMascota().equalsIgnoreCase(nombre)){
+                hay = i;
+                break;
+            }
+        }
+        return hay;
+    }
+    
 }
